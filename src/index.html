@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Track-Master</title>
+    <link rel="icon" type="image/png" href="../images/monogram.jpg">
+    <link rel="stylesheet" href="output.css">
+    <!-- Urbanist Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+     <style>
+    /* Enable smooth scrolling globally */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+  <body style="font-family: 'Urbanist', sans-serif;">
+    
+<div class="flex">
+  <nav class="bg-gradient-to-b from-[#EBF400]/20 to-white/10 backdrop-blur-sm w-full h-36 md:h-20 fixed top-0 left-0 shadow-[0_5px_20px_rgba(0,0,0,0.7)] z-50">
+    <div class="flex justify-between items-center h-full px-4 md:px-8">
+      
+      <!-- Logo -->
+      <img class="w-28 h-24 md:w-22 md:h-18 mx-2 md:mx-5" src="../images/download.png" alt="Logo">
+      
+      <!-- Desktop Navigation -->
+      <ul class="hidden md:flex text-white space-x-6 lg:space-x-14">
+        <li class="my-7 nav-item hover:underline "><a href="#Home">Home</a></li>
+        <li class="my-7 nav-item hover:underline "><a href="#Features">Features</a></li>
+        <li class="my-7 nav-item hover:underline "><a href="#Collection">Collections</a></li>
+        <li class="my-7 nav-item hover:underline "><a href="#Gallery">Gallery</a></li>
+      </ul>
+      
+      <!-- Desktop Download Button -->
+      <div><a href="https://play.google.com/store/apps/details?id=com.ignipulse.TrackMaster"
+         target="_blank"
+         rel="noopener noreferrer">
+        <button class="ml-150 sm:ml-0 md:block border border-[#EBF400] bg-[#EBF400] w-28 lg:w-32 h-10 lg:h-11 rounded-xl flex justify-center items-center shadow-[0_5px_20px_rgba(0,0,0,0.7)] text-black duration-500 hover:bg-transparent hover:text-white font-semibold mx-4 lg:mx-8 cursor-pointer">
+        DOWNLOAD
+      </button>
+      </a>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden text-white focus:outline-none" id="mobile-menu-button">
+        <svg class="size-10 -mt-2" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" 
+                d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg >
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="md:hidden max-h-0 overflow-hidden transition-all duration-500 bg-[#1a1a1a]/95 backdrop-blur-lg" id="mobile-menu">
+      <ul class="flex flex-col text-white px-10 py-16 text-center space-y-10 text-2xl">
+        <li class="nav-item hover:underline"><a href="#Home">Home</a></li>
+        <li class="nav-item hover:underline"><a href="#Features">Features</a></li>
+        <li class="nav-item hover:underline"><a href="#Collection">Collections</a></li>
+        <li class="nav-item hover:underline"><a href="#Gallery">Gallery</a></li>
+       
+        <li>
+          <!-- <button class="border border-[#EBF400] bg-[#EBF400] w-full h-15 rounded-2xl flex justify-center items-center shadow-[0_5px_20px_rgba(0,0,0,0.7)] text-black hover:bg-transparent hover:text-white duration-500 font-semibold">
+            <a href="https://play.google.com/store/apps/details?id=com.ignipulse.TrackMaster"
+             target="_blank"
+             rel="noopener noreferrer">          
+              DOWNLOAD
+            </a>
+          </button> -->
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+
+<!-- ✅ JavaScript for Active Highlight -->
+<script>
+  const navItems = document.querySelectorAll(".nav-item a");
+
+  navItems.forEach(link => {
+    link.addEventListener("click", () => {
+      // Remove active class from all
+      navItems.forEach(l => l.classList.remove("text-[#EBF400]", "font-bold"));
+
+      // Add active to clicked one
+      link.classList.add("text-[#EBF400]", "font-bold", );
+    });
+  });
+</script>
+
+
+<script>
+  
+  const menuBtn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+
+  menuBtn.addEventListener('click', () => {
+    if (menu.classList.contains('max-h-0')) {
+      menu.classList.remove('max-h-0');
+      menu.classList.add('max-h-[500px]'); // expand
+    } else {
+      menu.classList.add('max-h-0'); // collapse
+      menu.classList.remove('max-h-[500px]');
+    }
+  });
+</script>
+
+ <!-- Orbitron Racing Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Animations */
+    .fade-in-up {
+        animation: fadeInUp 1s ease-out forwards;
+    }
+    .fade-in-delay {
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.3s;
+        opacity: 0;
+    }
+    .zoom-in {
+        animation: zoomIn 1s ease-out forwards;
+        animation-delay: 0.6s;
+        opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+        0% { transform: translateY(40px); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes zoomIn {
+        0% { transform: scale(0.85); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+
+
+
+<section id="Home" class="hero-pattern">
+  <div class="relative bg-black w-full min-h-370 sm:min-h-screen md:min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Image -->
+    <img
+      class="absolute inset-0 w-full h-full object-cover opacity-40"
+      src="../images/Backgronud-image.png"
+      alt="Car Background"
+    />
+
+    <!-- Content Wrapper -->
+    <div
+      class="relative z-10 w-full max-w-7xl px-4 sm:px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center"
+    >
+      <!-- Text Section -->
+      <div class="text-center md:text-left px-2 sm:px-4 mt-50 sm:mt-0">
+        <h1  
+          class="text-[#EBF400] text-8xl sm:text-5xl md:text-6xl lg:text-7xl font-bold drop-shadow-[0_0_20px_#EBF400] fade-in-up"
+        >
+          Track Master
+        </h1>
+        <p
+          class="mt-4 sm:mt-6 text-[#e2e2e0] text-2xl sm:text-base md:text-lg lg:text-xl leading-relaxed fade-in-delay max-w-md sm:max-w-lg md:max-w-xl mx-auto md:mx-0"
+        >
+          TrackMaster is an exhilarating car game where players compete on
+          challenging tracks to test their speed and strategy.
+        </p>
+
+        <!-- Buttons -->
+        <div
+          class="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap justify-center md:justify-start gap-3 sm:gap-4 fade-in-delay"
+        >
+          <!-- Download -->
+          <a
+            href="https://play.google.com/store/apps/details?id=com.ignipulse.TrackMaster"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto"
+          >
+            <button
+              class="px-5 sm:px-6 py-6 sm:py-3 border border-[#EBF400] bg-[#EBF400] text-black hover:bg-black hover:text-[#EBF400] rounded-xl font-semibold transition duration-500 w-160 sm:w-auto cursor-pointer text-2xl sm:text-sm"
+            >
+              DOWNLOAD
+            </button>
+          </a>
+
+          <!-- Trailer -->
+          <a
+            href="https://youtu.be/HVMxFhY4EUY?feature=shared"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto"
+          >
+            <button
+              class="px-5 sm:px-6 py-6 sm:py-3 hover:bg-[#EBF400] hover:text-black rounded-xl font-semibold bg-black text-[#EBF400] border border-[#EBF400] transition duration-500 w-160 sm:w-auto cursor-pointer text-2xl sm:text-sm"
+            >
+              Watch Trailer
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <!-- Video Section -->
+      <div class="flex justify-center md:justify-end zoom-in w-full px-2 sm:px-4">
+        <div class="w-full max-w-3xl sm:max-w-lg md:max-w-7xl lg:max-w-7xl aspect-video">
+          <video
+            class="w-full h-full object-cover rounded-2xl sm:rounded-3xl lg:rounded-4xl opacity-100 brightness-70 shadow-[0_25px_50px_rgba(0,0,0,0.85)] border border-[#EBF400]/80 hover:scale-110 transition-transform duration-500 mt-6 md:mt-10"
+            autoplay
+            muted
+            loop
+          >
+            <source src="../images/video_250821_153455.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+   <section id="Features">
+  <div class="bg-[#363629] w-full h-full">
+    <div class="bg-[#363629] py-12 sm:py-16 px-4 sm:px-6 lg:px-20 relative overflow-hidden">
+      
+      <!-- Neon Background Glow -->
+      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[50rem] sm:w-[65rem] lg:w-[80rem] h-[50rem] sm:h-[65rem] lg:h-[80rem] bg-gradient-to-br from-[#363629] via-[#363629] to-transparent opacity-10 rounded-full blur-3xl"></div>
+
+      <!-- Section Title -->
+      <h1 class="text-5xl sm:text-4xl lg:text-5xl font-bold text-[#EBF400] text-center mb-3 sm:mb-4 animate-fade-down">
+        Explore the Tracks
+      </h1>
+      <p class="text-[#b3b3b3] text-center max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto text-xl sm:text-sm lg:text-base mb-10 sm:mb-16 animate-fade-down delay-100">
+       "Drive across flat tracks, master sharp curves, conquer snowy mountains, and push through rainy roads — every ride is a new test of skill and speed."
+      </p>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+
+        <!-- Card -->
+        <div class="track-card" onclick="toggleOverlay(this)">
+          <img src="../images/track 1.png" class="w-full h-56 sm:h-64 md:h-72 object-cover">
+          <div class="card-overlay">
+            <h2>Driftway</h2>
+            <p>"Engines thunder as you charge down straight roads, built for raw speed and daring finishes."</p>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div class="track-card" onclick="toggleOverlay(this)">
+          <img src="../images/track 2.png" class="w-full h-56 sm:h-64 md:h-72 object-cover">
+          <div class="card-overlay">
+            <h2>Razor Curves</h2>
+            <p>"A twisting gauntlet where every sharp turn demands precision and control."</p>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div class="track-card" onclick="toggleOverlay(this)">
+          <img src="../images/weather 4.png " class="w-full h-56 sm:h-64 md:h-72 object-cover">
+          <div class="card-overlay">
+            <h2>Frozen Ridge</h2>
+            <p>Snow and ice make every drift a dangerous thrill.</p>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div class="track-card" onclick="toggleOverlay(this)">
+          <img src="../images/weather 3.png" class="w-full h-56 sm:h-64 md:h-72 object-cover">
+          <div class="card-overlay">
+            <h2>Oceanic Drive</h2>
+            <p>Race along the cliffs with ocean waves crashing beside you.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Styles & Animations -->
+  <style>
+    /* Entry Animations */
+    @keyframes fade-down {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-down { animation: fade-down 0.6s ease forwards; }
+    .delay-100 { animation-delay: 0.1s; }
+
+    /* Card Base */
+    .track-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      border: 2px solid transparent;
+      background: linear-gradient(#031a1d, #031a1d) padding-box,
+                  linear-gradient(135deg, #EBF400, #929702) border-box;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      animation: slide-up 0.8s ease forwards;
+      cursor: pointer;
+    }
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hover Effects (desktop only) */
+    @media (hover: hover) {
+      .track-card:hover {
+        transform: scale(1.05) translateY(-5px);
+        box-shadow: 0 0 14px #EBF400;
+      }
+      .track-card:hover .card-overlay {
+        opacity: 1;
+      }
+    }
+
+    /* Overlay */
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .card-overlay.active {
+      opacity: 1;
+    }
+    .card-overlay h2 {
+      font-size: 2rem;
+      font-weight: bold;
+      color: white;
+    }
+    .card-overlay p {
+      font-size: 1.5rem;
+      color: #ddd;
+      margin-top: 0.25rem;
+    }
+    @media (min-width: 640px) {
+      .card-overlay h2 { font-size: 1.5rem; }
+      .card-overlay p { font-size: 1.1rem; }
+    }
+    @media (min-width: 1024px) {
+      .card-overlay h2 { font-size: 1.25rem; }
+      .card-overlay p { font-size: 0.9rem; }
+    }
+  </style>
+
+  <!-- Script -->
+  <script>
+    function toggleOverlay(card) {
+      const overlay = card.querySelector('.card-overlay');
+      overlay.classList.toggle('active');
+    }
+  </script>
+</section>
+
+
+<div class="w-full h-full bg-[#363629]">
+  <div
+    class="bg-[#303005] w-[95%] h-full mx-auto rounded-4xl border border-[#EBF400] p-8 sm:p-12 overflow-hidden"
+  >
+    <!-- Heading -->
+    <h1
+      class="text-center text-4xl text-[#EBF400] font-bold tracking-widest animate-fade-in"
+    >
+      Game Weather Conditions
+    </h1>
+
+    <!-- Description -->
+    <p
+      class="text-[#b3b3b3] mt-4 sm:mt-6 text-xl sm:text-base text-center max-w-2xl mx-auto leading-relaxed animate-fade-in delay-100"
+    >
+      Experience four unique weather conditions in each environment of the game — each with its own mood
+      and gameplay challenges. Master them all to become the ultimate champion.
+    </p>
+
+    <!-- Weather Circles -->
+    <div
+      class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-5 md:gap-10 lg:gap-20 xl:gap-10 mt-12"
+    >
+      <!-- Day -->
+      <div class="flex flex-col justify-center items-center animate-slide-up">
+        <div
+          class="weather-card relative w-60 sm:w-90 md:w-80 lg:w-54 aspect-square rounded-full overflow-hidden border-4 border-[#8a8e1c] shadow-[0_0_30px_rgba(138,142,28)] group transition-all duration-500"
+        >
+          <img
+            src="../images/weather 1.png"
+            class="w-full h-full object-cover transition duration-500"
+          />
+          <span
+            class="absolute inset-0 rounded-full border-[3px] border-[#8a8e1c] animate-spin-slow opacity-50"
+          ></span>
+        </div>
+        <h2 class="text-3xl sm:text-lg text-[#ffffff] mt-6 font-semibold">Day</h2>
+      </div>
+
+      <!-- Night -->
+      <div class="flex flex-col items-center animate-slide-up delay-100">
+        <div
+          class="weather-card relative w-60 sm:w-90 md:w-80 lg:w-54  aspect-square rounded-full overflow-hidden border-4 border-[#8a8e1c] shadow-[0_0_30px_rgba(138,142,28)] group transition-all duration-500"
+        >
+          <img
+            src="../images/weather 2.png"
+            class="w-full h-full object-cover transition duration-500"
+          />
+          <span
+            class="absolute inset-0 rounded-full border-[3px] border-[#8a8e1c] animate-spin-slow opacity-50"
+          ></span>
+        </div>
+        <h2 class="text-3xl sm:text-lg text-[#ffffff] mt-6 font-semibold">Night</h2>
+      </div>
+
+      <!-- Rainy -->
+      <div class="flex flex-col items-center animate-slide-up delay-200">
+        <div
+          class="weather-card relative w-60 sm:w-90 md:w-80 lg:w-54 aspect-square rounded-full overflow-hidden border-4 border-[#8a8e1c] shadow-[0_0_30px_rgba(138,142,28)] group transition-all duration-500"
+        >
+          <img
+            src="../images/weather 3.png"
+            class="w-full h-full object-cover transition duration-500"
+          />
+          <span
+            class="absolute inset-0 rounded-full border-[3px] border-[#8a8e1c] animate-spin-slow opacity-50"
+          ></span>
+        </div>
+        <h2 class="text-3xl sm:text-lg text-[#ffffff] mt-6 font-semibold">Rainy</h2>
+      </div>
+
+      <!-- Snow -->
+      <div class="flex flex-col items-center animate-slide-up delay-300">
+        <div
+          class="weather-card relative w-60 sm:w-90 md:w-80 lg:w-54 aspect-square rounded-full overflow-hidden border-4 border-[#8a8e1c] shadow-[0_0_30px_rgba(138,142,28)] group transition-all duration-500"
+        >
+          <img
+            src="../images/weather 4.png"
+            class="w-full h-full object-cover transition duration-500"
+          />
+          <span
+            class="absolute inset-0 rounded-full border-[3px] border-[#8a8e1c] animate-spin-slow opacity-50"
+          ></span>
+        </div>
+        <h2 class="text-3xl sm:text-lg text-[#ffffff] mt-6 font-semibold">Snow</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Animations + Hover/Click Effects -->
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes spinSlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease forwards;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.8s ease forwards;
+  }
+  .delay-100 {
+    animation-delay: 0.1s;
+  }
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+  .animate-spin-slow {
+    animation: spinSlow 12s linear infinite;
+  }
+
+  /* Hover effect */
+  .weather-card:hover img,
+  .weather-card.active img {
+    filter: brightness(1.2);
+  }
+  .weather-card:hover,
+  .weather-card.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 50px rgba(138, 142, 28, 1);
+  }
+</style>
+
+<!-- Script for Mobile Tap -->
+<script>
+  document.querySelectorAll(".weather-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      // Toggle active only for mobile/tablet
+      if (window.innerWidth < 1024) {
+        card.classList.toggle("active");
+      }
+    });
+  });
+</script>
+
+
+       
+       <section id="Collection">
+  <div class="bg-[#363629] w-full min-h-auto py-10 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="flex justify-center">
+      <h1 class="text-3xl font-semibold text-[#363629] mt-4 sm:mt-14 bg-[#c8ce0d] px-6 py-3 text-center rounded-xl flex justify-center items-center">
+        Cars Collection
+      </h1>
+    </div>
+
+    <!-- ✅ Responsive Grid -->
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 xl:gap-12 mt-12 sm:mt-16 max-w-7xl mx-auto px-4">
+
+      <!-- Card 1 -->
+      <div class="group perspective-1000 h-[28rem] sm:h-[22rem] card">
+        <div
+          class="relative preserve-3d h-full w-full transition-transform duration-700 group-hover:rotate-y-180">
+          <div
+            class="absolute backface-hidden bg-[#252502]  rounded-3xl border-1 border-[#EBF400] h-full w-full p-6 flex flex-col items-center">
+            <img class="w-full h-84 sm:h-72 md:h-60 object-cover rounded-xl" src="../images/11-6.png"
+              alt="Lamborghini Car">
+            <h3
+              class="text-[#EBF400] font-bold text-xl sm:text-xl text-center mt-6">
+              Alfa Romeo Giulia Quadrifoglio
+            </h3>
+          </div>
+          <div
+            class="absolute backface-hidden bg-gradient-to-b from-[#1c1c0a] to-[#a9a907] rounded-3xl border-1 border-[#EBF400] h-full w-full p-6 rotate-y-180 flex flex-col items-center text-center justify-center">
+            <h3
+              class="text-[#EBF400] font-bold text-3xl sm:text-xl mb-6">
+             Alfa Romeo Giulia Quadrifoglio
+            </h3>
+            <div class="text-[#b3b3b3] text-2xl sm:text-sm font-medium">
+              The Alfa Romeo Giulia Quadrifoglio is a luxury sports sedan that combines Italian styling with high-performance engineering. It is equipped with a twin-turbocharged V6 engine and advanced aerodynamics. This model showcases unique modifications for a sportier appearance, emphasizing speed and precision
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="group perspective-1000 h-[28rem] sm:h-[22rem] card">
+        <div
+          class="relative preserve-3d h-full w-full transition-transform duration-700 group-hover:rotate-y-180">
+          <div
+            class="absolute backface-hidden bg-[#252502] rounded-3xl border-1 border-[#EBF400] h-full w-full p-6 flex flex-col items-center">
+            <img class="w-full h-84 sm:h-72 md:h-60 object-cover rounded-xl" src="../images/4-7.png"
+              alt="Camaro">
+            <h3
+              class="text-[#EBF400] font-bold text-3xl sm:text-xl text-center mt-6">
+             
+Thunderbolt GT
+            </h3>
+          </div>
+          <div
+            class="absolute backface-hidden bg-gradient-to-b from-[#1c1c0a] to-[#a9a907] rounded-3xl border-1 border-[#EBF400] h-full w-full p-6 rotate-y-180 flex flex-col items-center text-center justify-center">
+            <h3
+              class="text-[#EBF400] font-bold text-3xl sm:text-xl mb-6">
+             
+Thunderbolt GT
+            </h3>
+            <div class="text-[#b3b3b3] text-2xl sm:text-sm font-medium">
+              The Thunderbolt GT is a classic muscle car that embodies raw power and timeless elegance. Its bold frame, dynamic curves, and roaring engine deliver a perfect blend of heritage and modern performance. Whether on the racetrack or city streets, the Thunderbolt GT ensures head-turning presence and unparalleled driving pleasure
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="group perspective-1000 h-[28rem] sm:h-[22rem] card">
+        <div
+          class="relative preserve-3d h-full w-full transition-transform duration-700 group-hover:rotate-y-180">
+          <div
+            class="absolute backface-hidden bg-[#252502] rounded-3xl border-1 border-[#EBF400] h-full w-full p-6 flex flex-col items-center">
+            <img class="w-full h-84 sm:h-72 md:h-60 object-cover rounded-xl" src="../images/3-6.png"
+              alt="Nissan">
+            <h3
+              class="text-[#EBF400] font-bold text-3xl sm:text-xl text-center mt-6">
+             Mercedes-Benz BIOME
+            </h3>
+          </div>
+          <div
+            class="absolute backface-hidden bg-gradient-to-b from-[#1c1c0a] to-[#a9a907] rounded-3xl border-1 border-[#EBF400] h-full w-full p-6 rotate-y-180 flex flex-col items-center text-center justify-center">
+            <h3
+              class="text-[#EBF400] font-bold text-3xl sm:text-xl mb-6">
+              Mercedes-Benz BIOME
+            </h3>
+            <div class="text-[#b3b3b3] text-2xl sm:text-sm font-medium">
+             The Mercedes-Benz BIOME is a futuristic concept car with an innovative and eco-friendly design. Built using advanced materials and bio-engineering, it’s a vision of sustainability and cutting-edge automotive technology, showcasing a unique blend of style and innovation
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="group perspective-1000 h-[28rem] sm:h-[22rem] card">
+        <div
+          class="relative preserve-3d h-full w-full transition-transform duration-700 group-hover:rotate-y-180">
+          <div
+            class="absolute backface-hidden bg-[#252502] rounded-3xl border-1 border-[#EBF400] h-full w-full p-6 flex flex-col items-center">
+            <img class="w-full h-84 sm:h-72 md:h-60 object-cover rounded-xl" src="../images/12-1.png"
+              alt="Offroad">
+            <h3
+              class="text-[#EBF400] font-bold text-3xl sm:text-xl text-center mt-6">
+              Trail Master Xtreme
+            </h3>
+          </div>
+          <div
+            class="absolute backface-hidden bg-gradient-to-b from-[#1c1c0a] to-[#a9a907] rounded-3xl border-1 border-[#EBF400] h-full w-full p-6 rotate-y-180 flex flex-col items-center text-center justify-center">
+            <h3
+              class="text-[#EBF400] font-bold text-3xl sm:text-xl mb-6">
+              Trail Master Xtreme
+            </h3>
+            <div class="text-[#b3b3b3] text-2xl sm:text-sm font-medium">
+              The Trail Master Xtreme is built to conquer the toughest terrains with ease. Featuring oversized
+              off-road tires, a reinforced steel chassis, and a high-performance suspension, this beast is perfect for
+              those who dare to explore the wildest landscapes. Equipped with a rugged design and exceptional
+              handling, it's your ultimate off-road companion.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div><a href="../src/cars.html">
+      <button
+        class="mt-10 flex justify-center items-center border border-[#c8ce0d] hover:bg-[#c8ce0d] w-24 h-12 rounded-lg text-xl font-medium hover:text-[#363629] mx-auto shadow-[0_15px_30px_rgba(0,0,0,0.5)] text-[#c8ce0d] duration-500 cursor-pointer">
+         See All
+      </button>
+    </a></div>
+  </div>
+
+  <style>
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+  </style>
+
+  <script>
+    // Enable tap-to-flip on mobile
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("click", function () {
+        this.querySelector(".relative").classList.toggle("rotate-y-180");
+      });
+    });
+  </script>
+</section>
+
+
+
+        <section id="Gallery">
+  <div class="bg-[#363629] w-full h-auto py-10 px-4 sm:px-6 lg:px-8">
+
+    <!-- Heading -->
+    <div class="flex justify-center items-center bg-[#c8ce0d] w-40 sm:w-48 h-14 mx-auto text-2xl sm:text-3xl rounded-xl font-semibold text-[#363629] -mt-4">
+      Gallery
+    </div>
+
+    <!-- Container -->
+    <div class="bg-[#303005] w-full sm:w-[95%] mx-auto rounded-4xl border border-[#c8ce0d] p-4 sm:p-8 lg:p-10 mt-10 sm:mt-14">
+
+      <!-- Responsive Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+
+        <!-- Card Template (repeated for all 12) -->
+        <!-- Card 1 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80 "
+            src="../images/nextGallery 1.png" alt="Gallery 1">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 2.png" alt="Gallery 2">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 3.png" alt="Gallery 3">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 4.png" alt="Gallery 4">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 5.png" alt="Gallery 5">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 6.png" alt="Gallery 6">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 7.png" alt="Gallery 7">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 8.png" alt="Gallery 8">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 9.png" alt="Gallery 9">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 10.png" alt="Gallery 10">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 11.png" alt="Gallery 11">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="card relative group bg-[#052b2f] rounded-2xl border border-[#c8ce0d]
+          overflow-hidden shadow-[0_0_10px_rgba(200,206,13)] transition-all duration-500">
+          <img class="card-img w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 2xl:h-96 
+            object-cover transition-all duration-500 group-hover:scale-110 opacity-80"
+            src="../images/nextGallery 12.png" alt="Gallery 12">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent p-4"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile Tap Animation Script -->
+<script>
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('touchstart', () => {
+      card.classList.add('scale-105');
+      setTimeout(() => card.classList.remove('scale-105'), 300);
+    });
+  });
+</script>
+
+
+         <!-- Footer -->
+<!-- Font Awesome CDN (must be in <head> or before footer) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<footer class="relative bg-[#303005] text-[#b3b3b3]/80  backdrop-blur-md shadow-[0_10px_60px_10px_rgba(0,0,0,0.7)] border-t border-[#c8ce0d] py-10 md:py-10">
+    
+    <!-- Social Media Icons -->
+    <div class="flex justify-center gap-2 mt-6 md:mt-2">
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/igniPulse/" 
+        target="_blank" 
+   rel="noopener noreferrer"
+    class="group flex flex-col items-center">
+            <img class=" text-2xl group-hover:text-blue-500 transition duration-300 size-10" src="../images/facebook.png" alt="">
+            <span class="text-xs mt-1 opacity-0 group-hover:opacity-100 group-hover:text-white transition duration-300">Facebook</span>
+        </a>
+        <!-- Youtube -->
+        <a href="https://www.youtube.com/channel/UCOI2_8463WfbJJKSBd4RI8g" 
+         target="_blank" 
+   rel="noopener noreferrer"
+   class="group flex flex-col items-center">
+            <img class="text-2xl group-hover:text-red-800 transition duration-300 h-20   w-14 -mt-4" src="../images/youtube.png" alt="">
+            <span class="text-xs -mt-5 opacity-0 group-hover:opacity-100 group-hover:text-white transition duration-300">Youtube</span>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/ignipulse?igsh=MTd4cDZ4YnZ3OTVnbg=="
+         target="_blank" 
+   rel="noopener noreferrer"
+    class="group flex flex-col items-center">
+            <img class="text-2xl group-hover:text-pink-500 transition duration-300 size-10" src="../images/instagram.png" alt="">
+            <span class="text-xs mt-1 opacity-0 group-hover:opacity-100 group-hover:text-white transition duration-300">Instagram</span>
+        </a>
+        <!-- Tiktok -->
+       <a href="https://www.tiktok.com/@ignipulse?_t=ZN-8vYUvu4nZZO&_r=1"
+        target="_blank" 
+   rel="noopener noreferrer"
+    class="group flex flex-col items-center">
+    <img class="text-2xl group-hover:text-cyan-500 transition duration-300 size-10" src="../images/tiktok.png" alt="">
+    <span class="text-xs mt-1 opacity-0 group-hover:opacity-100 group-hover:text-white transition duration-300">TikTok</span>
+</a>
+
+    </div>
+
+    <!-- Top Grid -->
+    <div class="grid md:grid-cols-4 gap-10 ">
+        <!-- Bottom Info -->
+        <div class="flex gap-6 mx-auto md:mx-auto lg:mx-5 sm:mx-5 -mt-24 md:-mt-12">
+            <a href="../src/Privacy-Policy - 2.html" class="hover:text-white transition duration-300 text-md">Privacy Policy</a>
+        </div>
+    </div>
+
+    <!-- Bottom Text -->
+    <div class="flex flex-col md:flex-row justify-end sm:text-md text-sm text-[#b3b3b3]/80 mx-94 md:mx-5 mt-4 md:-mt-12  ">
+        <p class="hover:text-white duration-300"><a href="https://ignipulse.com/"
+          target="_blank" 
+   rel="noopener noreferrer">
+    ©2025 igniPulse | All rights reserved. </a></p>
+    </div>
+</footer>
+
+           
+
+</body>
+</html>

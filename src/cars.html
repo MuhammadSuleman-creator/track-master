@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>CARS COLLECTION</title>
+    <link rel="icon" type="image/png" href="../images/monogram.jpg">
+    <link rel="stylesheet" href="output.css">
+    <!-- Urbanist Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Urbanist', sans-serif;">
+ <div class="flex">
+  <nav class="bg-gradient-to-b from-[#EBF400]/20 to-white/10 backdrop-blur-sm w-full h-36 md:h-20 fixed top-0 left-0 shadow-[0_5px_20px_rgba(0,0,0,0.7)] z-50">
+    <div class="flex justify-between items-center h-full px-4 md:px-8">
+      
+      <!-- Logo -->
+      <img class="w-28 h-24 md:w-22 md:h-18 mx-2 md:mx-5" src="../images/download.png" alt="Logo">
+      
+      <!-- Desktop Navigation -->
+      <ul class="hidden md:flex text-white space-x-6 lg:space-x-14">
+        <li class="my-7 nav-item"><a href="index3.html">Home</a></li>
+        <li class="my-7 nav-item"><a href="index3.html#Features">Features</a></li>
+        <li class="my-7 nav-item"><a href="index3.html#Collection">Collections</a></li>
+        <li class="my-7 nav-item"><a href="index3.html#Gallery">Gallery</a></li>
+      </ul>
+      
+      <!-- Desktop Download Button -->
+      <div><a href="https://play.google.com/store/apps/details?id=com.ignipulse.TrackMaster"
+         target="_blank"
+         rel="noopener noreferrer">
+        <button class="ml-150 sm:ml-0 md:block border border-[#EBF400] bg-[#EBF400] w-28 lg:w-32 h-10 lg:h-11 rounded-xl flex justify-center items-center shadow-[0_5px_20px_rgba(0,0,0,0.7)] text-black duration-500 hover:bg-transparent hover:text-white font-semibold mx-4 lg:mx-8 cursor-pointer">
+        DOWNLOAD
+      </button>
+      </a>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden text-white focus:outline-none" id="mobile-menu-button">
+        <svg class="size-10 -mt-2" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" 
+                d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg >
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="md:hidden max-h-0 overflow-hidden transition-all duration-500 bg-[#1a1a1a]/95 backdrop-blur-lg" id="mobile-menu">
+      <ul class="flex flex-col text-white px-10 py-16 text-center space-y-10 text-2xl">
+        <li class="nav-item"><a href="index3.html">Home</a></li>
+        <li class="nav-item"><a href="index3.html#Features">Features</a></li>
+        <li class="nav-item"><a href="index3.html#Collection">Collections</a></li>
+        <li class="nav-item"><a href="index3.html#Gallery">Gallery</a></li>
+       
+        <li>
+          <!-- <button class="border border-[#EBF400] bg-[#EBF400] w-full h-15 rounded-2xl flex justify-center items-center shadow-[0_5px_20px_rgba(0,0,0,0.7)] text-black hover:bg-transparent hover:text-white duration-500 font-semibold">
+            <a href="https://play.google.com/store/apps/details?id=com.ignipulse.TrackMaster"
+             target="_blank"
+             rel="noopener noreferrer">          
+              DOWNLOAD
+            </a>
+          </button> -->
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+
+<!-- ✅ JavaScript for Active Highlight -->
+<script>
+  const navItems = document.querySelectorAll(".nav-item a");
+
+  navItems.forEach(link => {
+    link.addEventListener("click", () => {
+      // Remove active class from all
+      navItems.forEach(l => l.classList.remove("text-[#EBF400]", "font-bold"));
+
+      // Add active to clicked one
+      link.classList.add("text-[#EBF400]", "font-bold", );
+    });
+  });
+</script>
+<script>
+  
+  const menuBtn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+
+  menuBtn.addEventListener('click', () => {
+    if (menu.classList.contains('max-h-0')) {
+      menu.classList.remove('max-h-0');
+      menu.classList.add('max-h-[500px]'); // expand
+    } else {
+      menu.classList.add('max-h-0'); // collapse
+      menu.classList.remove('max-h-[500px]');
+    }
+  });
+</script>
+
+    <div class="w-full min-h-screen" style="background-image: url('../images/Backgronud-image.png');">
+
+        <div class="w-[95%] mx-auto border border-[#EBF400] rounded-2xl backdrop-blur-3xl">
+
+            <h1 class="text-4xl font-semibold text-center mt-40 sm:mt-24 text-[#EBF400] flex justify-center items-center">
+                CARS COLLECTION
+            </h1>
+
+            <!-- Responsive Grid -->    
+            <div class="w-full sm:w-[95%]  mx-auto my-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Card 1 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/1-1.png" alt="Car 1" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Lamborghini Aventador</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                                The Lamborghini Aventador is a high-performance supercar known for its sharp, angular design and aggressive styling. Powered by a V12 engine, it delivers unparalleled speed and precision, making it one of the most iconic cars in the world of luxury and performance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/2-1.png" alt="Car 2" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Chevrolet Camaro (SS)</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                                The Chevrolet Camaro SS is a classic American muscle car with a bold, aggressive stance. It features a powerful V8 engine, excellent handling, and a blend of retro and modern aesthetics, perfect for thrilling drives and dominating the track
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/3-5.png" alt="Car 3" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Mercedes-Benz BIOME</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                                The Mercedes-Benz BIOME is a futuristic concept car with an innovative and eco-friendly design. Built using advanced materials and bio-engineering, it’s a vision of sustainability and cutting-edge automotive technology, showcasing a unique blend of style and innovation
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/10-2.png" alt="Car 4" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Desert Dominator</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                                Conquer the toughest terrains with the Desert Dominator, a high-performance off-road racing truck inspired by real-world desert machines. Equipped with advanced suspension, oversized tires, and a durable frame, this beast is built to handle rocky trails, sandy dunes, and everything in between. Take control and experience unparalleled power and agility in any extreme environment!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/12-1.png" alt="Car 5" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Trail Master Xtreme</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                               The Trail Master Xtreme is built to conquer the toughest terrains with ease. Featuring oversized off-road tires, a reinforced steel chassis, and a high-performance suspension, this beast is perfect for those who dare to explore the wildest landscapes. Equipped with a rugged design and exceptional handling, it's your ultimate off-road companion.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/16-1.png" alt="Car 6" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Night Rider</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                                Take on the night with the Night Rider, a car built for high-speed adventures in the dark. With its sleek design and cutting-edge features, it offers superior control and performance even in low-light conditions. Get ready to race through the night!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/4-7.png" alt="Car 7" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Thunderbolt GT</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                               The Thunderbolt GT is a classic muscle car that embodies raw power and timeless elegance. Its bold frame, dynamic curves, and roaring engine deliver a perfect blend of heritage and modern performance. Whether on the racetrack or city streets, the Thunderbolt GT ensures head-turning presence and unparalleled driving pleasure
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/6-7.png" alt="Car 8" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Red Speedster</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                                A sleek and stylish sports car inspired by the golden era of racing. With its aerodynamic design and impressive speed, this car is perfect for players who love high-performance vehicles on the track
+
+
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/9-7.png" alt="Car 9" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Desert Striker</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                                Designed for speed and agility, the Desert Striker dominates sandy trails and rugged deserts. Its aerodynamic build and powerful engine ensure that you leave the competition in the dust. Whether you're racing through dunes or tackling off-road challenges, the Desert Striker is built to impress with its sleek style and unmatched performance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/8-7.png" alt="Car 10" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Rock Crawler</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                                The Rock Crawler is a rugged, custom-built off-road machine designed to conquer the toughest terrains. Its massive, deep-tread tires provide unmatched traction, while the lifted suspension ensures it can scale rocks and navigate deep mud without breaking a sweat.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/7-1.png" alt="Car 11" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Classic Cruiser</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                               A vintage muscle car with a bold design reminiscent of the 1950s. Its powerful engine and retro vibes make it a favorite choice for players who appreciate timeless American classics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="card w-[96%]  sm:max-w-[450px] h-[440px] sm:h-[240px] mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front border-2 border-[#EBF400]">
+                            <img src="../images/11-6.png" alt="Car 12" class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="card-back flex flex-col justify-center items-center text-center p-4">
+                            <h2 class="text-4xl sm:text-xl font-bold mb-2">Alfa Romeo Giulia Quadrifoglio</h2>
+                            <p class="text-2xl sm:text-sm text-[#d0d0bb]">
+                                The Alfa Romeo Giulia Quadrifoglio is a luxury sports sedan that combines Italian styling with high-performance engineering. It is equipped with a twin-turbocharged V6 engine and advanced aerodynamics. This model showcases unique modifications for a sportier appearance, emphasizing speed and precision
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Flip Card CSS -->
+    <style>
+        .card {
+            perspective: 1000px;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card-front {
+            background: #000;
+        }
+        .card-back {
+            background: linear-gradient(to bottom right, #1c1c0a, #a9a907);
+            color: white;
+            transform: rotateY(180deg);
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+
+            <!-- Footer -->
+<!-- Font Awesome CDN (must be in <head> or before footer) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<footer class="relative bg-[#303005] text-[#b3b3b3]/80  backdrop-blur-md shadow-[0_10px_60px_10px_rgba(0,0,0,0.7)] border-t border-[#c8ce0d] py-10 md:py-10">
+    
+    <!-- Social Media Icons -->
+    <div class="flex justify-center gap-2 mt-6 md:mt-2">
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/igniPulse/" 
+        target="_blank" 
+   rel="noopener noreferrer"
+    class="group flex flex-col items-center">
+            <img class=" text-2xl group-hover:text-blue-500 transition duration-300 size-10" src="../images/facebook.png" alt="">
+            <span class="text-xs mt-1 opacity-0 group-hover:opacity-100 group-hover:text-white transition duration-300">Facebook</span>
+        </a>
+        <!-- Youtube -->
+        <a href="https://www.youtube.com/channel/UCOI2_8463WfbJJKSBd4RI8g" 
+         target="_blank" 
+   rel="noopener noreferrer"
+   class="group flex flex-col items-center">
+            <img class="text-2xl group-hover:text-red-800 transition duration-300 h-20   w-14 -mt-4" src="../images/youtube.png" alt="">
+            <span class="text-xs -mt-5 opacity-0 group-hover:opacity-100 group-hover:text-white transition duration-300">Youtube</span>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/ignipulse?igsh=MTd4cDZ4YnZ3OTVnbg=="
+         target="_blank" 
+   rel="noopener noreferrer"
+    class="group flex flex-col items-center">
+            <img class="text-2xl group-hover:text-pink-500 transition duration-300 size-10" src="../images/instagram.png" alt="">
+            <span class="text-xs mt-1 opacity-0 group-hover:opacity-100 group-hover:text-white transition duration-300">Instagram</span>
+        </a>
+        <!-- Tiktok -->
+       <a href="https://www.tiktok.com/@ignipulse?_t=ZN-8vYUvu4nZZO&_r=1"
+        target="_blank" 
+   rel="noopener noreferrer"
+    class="group flex flex-col items-center">
+    <img class="text-2xl group-hover:text-cyan-500 transition duration-300 size-10" src="../images/tiktok.png" alt="">
+    <span class="text-xs mt-1 opacity-0 group-hover:opacity-100 group-hover:text-white transition duration-300">TikTok</span>
+</a>
+
+    </div>
+
+    <!-- Top Grid -->
+    <div class="grid md:grid-cols-4 gap-10 ">
+        <!-- Bottom Info -->
+        <div class="flex gap-6 mx-auto md:mx-auto lg:mx-5 sm:mx-5 -mt-24 md:-mt-12">
+            <a href="../src/Privacy-Policy - 2.html" class="hover:text-white transition duration-300 text-md">Privacy Policy</a>
+        </div>
+    </div>
+
+    <!-- Bottom Text -->
+    <div class="flex flex-col md:flex-row justify-end sm:text-md text-sm text-[#b3b3b3]/80 mx-94 md:mx-5 mt-4 md:-mt-12  ">
+        <p class="hover:text-white duration-300"><a href="https://ignipulse.com/"
+          target="_blank" 
+   rel="noopener noreferrer">
+    ©2025 igniPulse | All rights reserved. </a></p>
+    </div>
+</footer>
+
+</body>
+</html>
